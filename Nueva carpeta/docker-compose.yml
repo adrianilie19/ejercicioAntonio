@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  sftp:
+    image: atmoz/sftp
+    container_name: servidor_sftp
+    ports:
+      - "2222:22"
+    volumes:
+      - ./data/personaA:/home/personaA/upload
+      - ./data/personaB:/home/personaB/upload
+    command: >
+      personaA:passwordA:1001
+      personaB:passwordB:1002
+    restart: unless-stopped
